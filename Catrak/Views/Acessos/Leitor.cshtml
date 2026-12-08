@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Leitor de QR Code";
+}
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1 class="login-titulo">Leitor de QR Code</h1>
+        <p class="login-subtitulo">Aponte a câmera para a carteirinha.</p>
+
+        <div id="leitor" style="width: 100%;"></div>
+        <div id="resultado" class="alert mt-3 d-none"></div>
+
+        @Html.AntiForgeryToken()
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script>
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        const resultado = document.getElementById('resultado');
+        let ocupado = false;
+
+        async function aoLer(texto) {
+            if (ocupado) return;   // evita registrar o mesmo QR várias vezes seguidas
+            ocupado = true;
+
+            try {
+                const dados = new FormData();
+                dados.append('rm', texto.trim());
+
+                const resp = await fetch('@Url.Action("RegistrarQr", "Acessos")', {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': token },
+                    body: dados
+                });
+                const json = await resp.json();
+
+                resultado.className = 'alert mt-3 ' +
+                    (!json.ok ? 'alert-danger' : json.alerta ? 'alert-warning' : 'alert-success');
+                resultado.textContent = json.mensagem;
+            } catch {
+                resultado.className = 'alert mt-3 alert-danger';
+                resultado.textContent = 'Erro ao registrar. Tente de novo.';
+            }
+
+            setTimeout(() => { ocupado = false; }, 3000);  // 3 s antes da próxima leitura
+        }
+
+        new Html5QrcodeScanner('leitor', { fps: 10, qrbox: 250 }).render(aoLer);
+    </script>
+}

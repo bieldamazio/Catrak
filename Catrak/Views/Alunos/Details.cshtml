@@ -1,0 +1,72 @@
+@model Catrak.Models.Aluno
+
+@{
+    ViewData["Title"] = "Detalhes do aluno";
+}
+
+<h1>@Model.Nome</h1>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">RM</dt>
+            <dd class="col-sm-8">@Model.Rm</dd>
+            <dt class="col-sm-4">Turma</dt>
+            <dd class="col-sm-8">@Model.Turma</dd>
+            <dt class="col-sm-4">Série</dt>
+            <dd class="col-sm-8">@Model.SerieDescricao</dd>
+            <dt class="col-sm-4">E-mail</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+            <dt class="col-sm-4">Telefone</dt>
+            <dd class="col-sm-8">@Model.Telefone</dd>
+            <dt class="col-sm-4">Endereço</dt>
+            <dd class="col-sm-8">@Model.Endereco</dd>
+        </dl>
+    </div>
+    <div class="col-md-6">
+        <div class="d-flex gap-3">
+            <div class="card text-center p-3 flex-fill">
+                <div class="fs-3">@ViewBag.TotalAcessos</div>
+                <small class="text-muted">Acessos</small>
+            </div>
+            <div class="card text-center p-3 flex-fill border-danger">
+                <div class="fs-3 text-danger">@ViewBag.TotalAtrasos</div>
+                <small class="text-muted">Atrasos</small>
+            </div>
+            <div class="card text-center p-3 flex-fill border-warning">
+                <div class="fs-3 text-warning">@ViewBag.TotalRetornosAtrasados</div>
+                <small class="text-muted">Retornos atrasados</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Últimos acessos</h4>
+<table class="table table-sm">
+    <thead>
+        <tr><th>Data</th><th>Hora</th><th>Movimento</th><th>Situação</th><th>Origem</th><th>Obs.</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Acessos.OrderByDescending(x => x.DataHora))
+        {
+            var cor = a.Status == "Atraso" ? "danger" : a.Status == "RetornoAtrasado" ? "warning" : "success";
+            var texto = a.Status == "RetornoAtrasado" ? "Retorno atrasado" : a.Status;
+            <tr>
+                <td>@a.DataHora.ToString("dd/MM/yyyy")</td>
+                <td>@a.DataHora.ToString("HH:mm")</td>
+                <td>@(a.TipoMovimento == "Saida" ? "Saída" : a.TipoMovimento)</td>
+                <td><span class="badge bg-@cor">@texto</span></td>
+                <td>@a.Origem</td>
+                <td>@a.Observacao</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (User.IsInRole("Direcao") || User.IsInRole("Secretaria"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Editar</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</div>

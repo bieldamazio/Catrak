@@ -1,0 +1,104 @@
+@model IEnumerable<Catrak.Models.Acesso>
+
+@{
+    ViewData["Title"] = "Acessos";
+    var dia = (DateTime)ViewBag.Data;
+    var ehDirecao = User.IsInRole("Direcao");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Acessos</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Leitor" class="btn btn-outline-primary">Abrir leitor</a>
+        <a asp-action="Create" class="btn btn-primary">Registrar acesso</a>
+    </div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="date" name="data" value="@dia.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <select name="turma" class="form-select">
+            <option value="">Todas as turmas</option>
+            @foreach (var t in (List<string>)ViewBag.Turmas)
+            {
+                <option value="@t">@t</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="status" class="form-select">
+            <option value="">Todos os status</option>
+            <option value="Normal">Normal</option>
+            <option value="Atraso">Atraso</option>
+            <option value="RetornoAtrasado">Retorno atrasado</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input type="text" name="busca" class="form-control" placeholder="Nome" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-secondary">Filtrar</button>
+        <a asp-action="Index" class="btn btn-link">Hoje</a>
+    </div>
+</form>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Data</th>
+            <th>Movimento</th>
+            <th>Status</th>
+            <th>Origem</th>
+            <th>Observação</th>
+            <th class="text-end">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var corBadge = item.Status switch
+            {
+                "Atraso" => "bg-danger",
+                "RetornoAtrasado" => "bg-warning text-dark",
+                _ => "bg-primary"
+            };
+            var textoStatus = item.Status switch
+            {
+                "Atraso" => "Atraso",
+                "RetornoAtrasado" => "Retorno atrasado",
+                _ => "Normal"
+            };
+
+            <tr class="@(item.Status == "Atraso" ? "table-danger" : "")">
+                <td>
+                    @(item.Aluno?.Nome ?? item.Funcionario?.Nome)
+                    @if (item.Funcionario != null)
+                    {
+                        <span class="badge bg-secondary">Funcionário</span>
+                    }
+                </td>
+                <td>@item.DataHora.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@(item.TipoMovimento == "Saida" ? "Saída" : item.TipoMovimento)</td>
+                <td><span class="badge @corBadge">@textoStatus</span></td>
+                <td>@item.Origem</td>
+                <td>@item.Observacao</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+                    @if (ehDirecao)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Nenhum acesso encontrado nesta data.</p>
+}

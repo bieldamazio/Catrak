@@ -1,0 +1,99 @@
+﻿@model Catrak.Models.DashboardModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Bem-vindo ao Catrak</h1>
+    <p class="text-muted">
+        Controle de acesso escolar &middot; atualizado às @Model.AtualizadoEm.ToString("HH:mm:ss")
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center p-3 h-100 border-success">
+            <div class="display-5 text-success">@Model.AlunosPresentes</div>
+            <div class="fw-semibold">Alunos presentes agora</div>
+            <small class="text-muted">de @Model.TotalAlunosCadastrados cadastrados</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3 h-100 border-danger">
+            <div class="display-5 text-danger">@Model.AlunosAtrasados</div>
+            <div class="fw-semibold">Alunos atrasados</div>
+            <small class="text-muted">entrada a partir de 7:05</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3 h-100">
+            <div class="display-5">@Model.FuncionariosPresentes</div>
+            <div class="fw-semibold">Funcionários presentes</div>
+            <small class="text-muted">agora</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center p-3 h-100 border-warning">
+            <div class="display-5 text-warning">@Model.RefeicoesEstimadas</div>
+            <div class="fw-semibold">Refeições (cozinha)</div>
+            <small class="text-muted">@Model.AlunosEntraramHoje alunos + @Model.FuncionariosPresentes funcionários</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <h4>Por turma</h4>
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr><th>Turma</th><th class="text-center">Total</th><th class="text-center">Presentes</th><th class="text-center">Atrasados</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.PorTurma)
+                {
+                    <tr>
+                        <td>@t.Turma</td>
+                        <td class="text-center">@t.Total</td>
+                        <td class="text-center">@t.Presentes</td>
+                        <td class="text-center">
+                            @if (t.Atrasados > 0)
+                            {
+                                <span class="badge bg-danger">@t.Atrasados</span>
+                            }
+                            else
+                            {
+
+                                <span class="text-muted">0</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-lg-5">
+        <h4>Atrasados de hoje</h4>
+        @if (Model.NomesAtrasados.Any())
+        {
+            <ul class="list-group">
+                @foreach (var n in Model.NomesAtrasados)
+                {
+                    <li class="list-group-item">@n</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">Nenhum atraso registrado.</p>
+        }
+        <a asp-controller="Acessos" asp-action="Alertas" class="btn btn-outline-primary btn-sm mt-3">Ver alertas completos</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        setTimeout(function() { location.reload(); }, 30000);
+    </script>
+}

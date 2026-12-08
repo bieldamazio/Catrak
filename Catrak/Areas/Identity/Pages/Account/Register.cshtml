@@ -1,0 +1,48 @@
+﻿@page
+@model Microsoft.AspNetCore.Identity.UI.V5.Pages.Account.Internal.RegisterModel
+@{
+    ViewData["Title"] = "Cadastrar";
+}
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <img src="~/img/catrak-logo.png" alt="Catrak" class="login-logo" />
+        <h1 class="login-titulo">Criar conta</h1>
+        <p class="login-subtitulo">Preencha os dados para criar um novo acesso ao sistema.</p>
+
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username"
+                       aria-required="true" placeholder="nome@catrak.com" />
+                <label asp-for="Input.Email">E-mail</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password"
+                       aria-required="true" placeholder="senha" />
+                <label asp-for="Input.Password">Senha</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password"
+                       aria-required="true" placeholder="confirmar senha" />
+                <label asp-for="Input.ConfirmPassword">Confirmar senha</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <p class="text-muted small mb-4">
+                A senha precisa ter pelo menos 6 caracteres, com letra maiúscula, minúscula, número e símbolo.
+            </p>
+
+            <button id="registerSubmit" type="submit" class="btn btn-catrak w-100">Cadastrar</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

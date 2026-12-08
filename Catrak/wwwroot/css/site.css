@@ -1,0 +1,86 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.logo-catrak {
+    height: 40px;
+    width: auto;
+}
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    padding: 32px;
+    border: 1px solid #dce4ee;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(11, 53, 112, 0.08);
+    text-align: center;
+}
+
+    .login-card form {
+        text-align: left;
+    }
+
+.login-logo {
+    height: 50px;
+    margin-bottom: 20px;
+}
+
+.login-titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0b3570;
+}
+
+.login-subtitulo {
+    color: #6c7a89;
+    margin-bottom: 24px;
+}
+
+.btn-catrak {
+    background-color: #0b3570;
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+    .btn-catrak:hover {
+        background-color: #164a94;
+        color: #fff;
+    }
